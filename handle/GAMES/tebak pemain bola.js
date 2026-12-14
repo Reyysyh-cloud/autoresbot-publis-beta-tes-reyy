@@ -1,5 +1,5 @@
-import { removeUser, getUser, isUserPlaying } from '../../database/temporary_db/tebak pemain bola.js';
-import { addUser, updateUser, deleteUser, findUser } from '../../lib/users.js';
+import { removeUser, getUser, isUserPlaying } from '../../lib/tebakPemainBolaSession.js';
+import { updateUser, findUser } from '../../lib/users.js';
 import mess from '../../strings.js';
 
 function rapikanJawaban(teks) {
@@ -24,7 +24,7 @@ async function process(sock, messageInfo) {
       }
       removeUser(remoteJid);
 
-      if (mess.game_handler.menyerah) {
+      if (mess.game_handler?.menyerah) {
         const messageWarning = mess.game_handler.menyerah
           .replace('@answer', data.answer)
           .replace('@command', '.tebakpemainbola');
@@ -53,8 +53,7 @@ async function process(sock, messageInfo) {
 
       removeUser(remoteJid);
 
-      // Menggunakan pesan umum atau spesifik jika ada di strings.js
-      const messageNotif = (mess.game_handler.tebak_pemain_bola || '🎉 Selamat! Tebakan Anda benar. Anda mendapatkan @hadiah Money.').replace('@hadiah', hadiah);
+      const messageNotif = (mess.game_handler?.tebak_pemain_bola || '🎉 Selamat! Tebakan Anda benar. Anda mendapatkan @hadiah Money.').replace('@hadiah', hadiah);
 
       await sock.sendMessage(
         remoteJid,
