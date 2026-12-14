@@ -61,6 +61,14 @@ async function process(sock, messageInfo) {
         { quoted: message },
       );
       return false;
+    } else {
+      // Balasan saat jawaban salah
+      await sock.sendMessage(
+        remoteJid,
+        { text: '❌ _Salah! Coba tebak lagi._' },
+        { quoted: message },
+      );
+      return false;
     }
   }
 
