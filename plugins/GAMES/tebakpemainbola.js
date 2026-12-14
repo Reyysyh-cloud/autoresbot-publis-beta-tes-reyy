@@ -9,7 +9,7 @@ import { logWithTime } from '../../lib/utils.js';
 
 const WAKTU_GAMES = 60;
 
-import { addUser, removeUser, isUserPlaying } from '../../database/temporary_db/tebak hewan.js';
+import { addUser, removeUser, isUserPlaying } from '../../database/temporary_db/tebak pemain bola.js';
 
 function rapikanJawaban(teks) {
   return String(teks || '')
