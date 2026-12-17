@@ -17,7 +17,7 @@ async function process(sock, messageInfo) {
 
   try {
     const selfChecker = await findGroup('owner');
-    if (selfChecker && command != 'public') {
+    if (selfChecker?.fitur?.self && command != 'public') {
       console.log('BOT SEDANG SELF, Ketik .public untuk mengaktifkan bot kembali');
       logWithTime('System', `BOT SEDANG DI SELF`);
       if (isOwner(senderLid)) {
