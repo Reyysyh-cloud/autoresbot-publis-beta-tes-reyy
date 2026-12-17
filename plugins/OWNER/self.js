@@ -33,7 +33,7 @@ async function handle(sock, messageInfo) {
             { quoted: message }
           );
         }
-        updateData = { fitur: { self: false } };
+        updateData = { fitur: { public: false } };
         responseText = "_Bot berhasil diatur menjadi public._";
         break;
 
