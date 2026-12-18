@@ -1,4 +1,4 @@
-import { useVoucher, getIndonesianItemName, MARKET_ITEMS } from '../../lib/resbot_econ.js';
+import { useVoucher, indonesianToKey, getIndonesianItemName, MARKET_ITEMS } from '../../lib/resbot_econ.js';
 
 const plugin = {
   command: ['pakai', 'use'],
@@ -13,8 +13,8 @@ const plugin = {
     }
 
     // Handle "pakai voucher [jumlah]"
-    if (cmd === 'voucher') {
-      const count = parseInt(args[1]) || 1;
+    if ((indonesianToKey(cmd) || cmd) === 'voucher') {
+      const count = parseInt(args[1], 10) || 1;
 
       if (count < 1) {
         return m.reply('❌ Jumlah minimal 1 voucher!');
