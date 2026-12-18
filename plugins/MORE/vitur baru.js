@@ -59,8 +59,9 @@ const ISI_VITUR_BARU = `*UPDATE RESBOT 1.6*
 6. .diamond untuk melihat saldo Diamond dan Money.
 7. .tas (.inventory, .inv) untuk melihat isi tas (inventory unlimited).
    Contoh: .tas
-8. .pakai <nama item> [jumlah] untuk menggunakan item.
-   Contoh: .pakai pupuk 3
+8. .pakai voucher [jumlah] untuk membuka voucher dan dapat hadiah acak.
+   Contoh: .pakai voucher 1 atau .pakai voucher 5
+   Hadiah: Money, Diamond, Potion XP, Bibit tanaman, Pupuk, Item langka
 9. .info <nama item> untuk melihat informasi detail item.
    Contoh: .info pupuk
 
@@ -98,8 +99,8 @@ const ISI_VITUR_BARU = `*UPDATE RESBOT 1.6*
 *QUEST DAN EVENT*
 1. .quest / .dailyquest / .event untuk melihat misi harian & mingguan.
 2. .claimquest daily <id> / .claimquest weekly <id> untuk klaim hadiah quest.
-3. Daily Quest: panen, kumpulkan hasil ternak, beri makan, jual hasil, tanam, kumpulkan Money, craft, siram, pupuk.
-4. Weekly Quest: panen besar, kumpulkan hasil ternak banyak, naik level, dapatkan Money besar, craft banyak, beri makan banyak.
+3. Daily Quest: Panen harian, Tanam bibit, Kumpulkan uang, Beli item, Siram tanaman, Pupuk tanam, Panen hewan, Kasih makan hewan, Craft item, Check-in harian.
+4. Weekly Quest: Panen besar, Tanam banyak, Kumpulkan uang besar, Craft banyak, Hewan banyak, Streak 7 hari, Item langka, Selesaikan quest.
 5. Hadiah: Money, Diamond, XP, dan Item.
 
 *ACHIEVEMENT & DAILY LOGIN*

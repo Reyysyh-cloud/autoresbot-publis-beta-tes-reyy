@@ -72,8 +72,10 @@ const plugin = {
         return m.reply(`❌ Pembelian gagal: ${result.reason}`);
       }
 
+      // Update quest progress for buying (beli_item quest) and money collection
+      updateQuestProgress(sender, 'buy', 1);
       updateQuestProgress(sender, 'money', result.totalPrice);
-      if (itemKey === 'diamond') {
+      if (resolvedKey === 'diamond') {
         return m.reply(`✅ Berhasil membeli ${amount}x *Diamond* 💎 seharga ${result.totalPrice.toLocaleString()} 💰!\nDiamond Anda sekarang: ${result.newBalance} 💎`);
       }
       return m.reply(`✅ Berhasil membeli ${amount}x *${result.item}* seharga ${result.totalPrice.toLocaleString()} ${result.currency === 'diamond' ? '💎' : '💰'}!\nBarang telah dimasukkan ke inventory.`);
@@ -115,7 +117,7 @@ const plugin = {
       }
 
       updateQuestProgress(sender, 'sell_harvest', amount);
-      if (itemKey === 'diamond') {
+      if (resolvedKey === 'diamond') {
         return m.reply(`✅ Berhasil menjual ${amount}x *Diamond* 💎 seharga ${result.totalPrice.toLocaleString()} 💰!\nSaldo Money baru: ${result.newMoney.toLocaleString()}`);
       }
       return m.reply(`✅ Berhasil menjual ${amount}x *${result.item}* seharga ${result.totalPrice.toLocaleString()} 💰!\nSaldo Money baru: ${result.newMoney.toLocaleString()}`);
@@ -281,6 +283,8 @@ const plugin = {
         return m.reply(`❌ Gagal menyiram: ${res.reason}`);
       }
 
+      // Update quest progress for watering
+      updateQuestProgress(sender, 'water', 1);
       return m.reply(`💧 Berhasil menyiram tanaman! Kualitas tanaman meningkat.`);
     }
 
@@ -297,6 +301,8 @@ const plugin = {
         return m.reply(`❌ Gagal memupuk: ${res.reason}`);
       }
 
+      // Update quest progress for fertilizing
+      updateQuestProgress(sender, 'fertilize', 1);
       return m.reply(`💩 Berhasil memberi pupuk! Pertumbuhan tanaman dipercepat.`);
     }
 
