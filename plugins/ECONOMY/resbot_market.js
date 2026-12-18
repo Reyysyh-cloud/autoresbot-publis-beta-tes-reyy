@@ -63,7 +63,6 @@ const plugin = {
       if (!result.ok) {
         if (result.reason === 'item_not_found') return m.reply('❌ Item atau barang tersebut tidak ditemukan di market.');
         if (result.reason === 'insufficient_balance') return m.reply(`❌ Saldo tidak mencukupi! Anda butuh ${result.needed.toLocaleString()}, saldo Anda ${result.balance.toLocaleString()}.`);
-        if (result.reason === 'inventory_full') return m.reply(`❌ Inventory penuh! Kapasitas (${result.used}/${result.capacity}). Tingkatkan kandang atau tas Anda.`);
         return m.reply(`❌ Pembelian gagal: ${result.reason}`);
       }
 
@@ -75,8 +74,8 @@ const plugin = {
     }
 
     if (cmd === 'inventory' || cmd === 'inv') {
-      const inv = userProfile.inventory;
-      let teks = `🎒 **INVENTORY SAYA**\n\n👤 Nama: ${userProfile.username}\n📦 Kapasitas: ${userProfile.inventoryUsed}/${userProfile.inventoryCapacity}\n💰 Money: ${userProfile.money.toLocaleString()} | 💎 Diamond: ${userProfile.diamond}\n\nDaftar Item:\n`;
+      const inv = getInventory(sender);
+      let teks = `🎒 **INVENTORY SAYA**\n\n👤 Nama: ${userProfile.username}\n💰 Money: ${userProfile.money.toLocaleString()} | 💎 Diamond: ${userProfile.diamond}\n\nDaftar Item:\n`;
 
       if (inv.length === 0) {
         teks += `_Inventory kosong. Belanja dulu di .market_\n`;
