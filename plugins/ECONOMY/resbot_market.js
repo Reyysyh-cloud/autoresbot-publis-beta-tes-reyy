@@ -32,12 +32,21 @@ const plugin = {
       }
 
       let teks = `🏪 **RESBOT MARKET & TOKO**\n\n💰 Money: ${userProfile.money.toLocaleString()}\n💎 Diamond: ${userProfile.diamond}\n\n`;
-      teks += `Daftar Barang / Hewan:\n`;
+      teks += `📦 **KATEGORI CURRENCY (Mata Uang)**\n`;
       items.slice(0, 20).forEach((item, index) => {
-        const priceStr = item.price_diamond ? `${item.price_diamond} 💎` : `${(item.price_money || 0).toLocaleString()} 💰`;
-        teks += `${index + 1}. ${item.emoji} *${item.name}*\n   Harga: ${priceStr}\n   Ketik: \`${usedPrefix}buy ${item.key}\`\n\n`;
+        let priceStr = '';
+        if (item.key === 'diamond') {
+          priceStr = `Beli: ${(item.price_money || 100).toLocaleString()} 💰 | Jual: ${(item.sell_price_money || 50).toLocaleString()} 💰`;
+        } else if (item.price_diamond) {
+          priceStr = `${item.price_diamond} 💎`;
+        } else if (item.price_money) {
+          priceStr = `${(item.price_money || 0).toLocaleString()} 💰`;
+        }
+        if (priceStr) {
+          teks += `${index + 1}. ${item.emoji} *${item.name}*\n   Harga: ${priceStr}\n   Ketik: \`${usedPrefix}buy ${item.key} [jumlah]\` atau \`${usedPrefix}buy ${item.key} [jumlah] diamond\`\n\n`;
+        }
       });
-      teks += `Gunakan \`${usedPrefix}buy <nama_item> [jumlah]\` untuk membeli.`;
+      teks += `\nGunakan \`${usedPrefix}buy <nama_item> [jumlah]\` untuk membeli dengan Money.\nGunakan \`${usedPrefix}buy <nama_item> [jumlah] diamond\` untuk membeli dengan Diamond.\nGunakan \`${usedPrefix}sell <nama_item> [jumlah]\` untuk menjual item.`;
       return m.reply(teks);
     }
 
@@ -57,6 +66,9 @@ const plugin = {
       }
 
       updateQuestProgress(sender, 'money', result.totalPrice);
+      if (itemKey === 'diamond') {
+        return m.reply(`✅ Berhasil membeli ${amount}x *Diamond* 💎 seharga ${result.totalPrice.toLocaleString()} 💰!\nDiamond Anda sekarang: ${result.newBalance} 💎`);
+      }
       return m.reply(`✅ Berhasil membeli ${amount}x *${result.item}* seharga ${result.totalPrice.toLocaleString()} ${result.currency === 'diamond' ? '💎' : '💰'}!\nBarang telah dimasukkan ke inventory.`);
     }
 
@@ -90,6 +102,9 @@ const plugin = {
       }
 
       updateQuestProgress(sender, 'sell_harvest', amount);
+      if (itemKey === 'diamond') {
+        return m.reply(`✅ Berhasil menjual ${amount}x *Diamond* 💎 seharga ${result.totalPrice.toLocaleString()} 💰!\nSaldo Money baru: ${result.newMoney.toLocaleString()}`);
+      }
       return m.reply(`✅ Berhasil menjual ${amount}x *${result.item}* seharga ${result.totalPrice.toLocaleString()} 💰!\nSaldo Money baru: ${result.newMoney.toLocaleString()}`);
     }
 
